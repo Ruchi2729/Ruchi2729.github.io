@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-test('homepage navigation and résumé download work', async ({ page }) => {
+test('homepage navigation and résumé link work', async ({ page }) => {
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
@@ -9,10 +9,11 @@ test('homepage navigation and résumé download work', async ({ page }) => {
   await page.getByRole('navigation').getByRole('link', { name: 'Journey' }).click()
   await expect(page).toHaveURL(/#journey$/)
   await expect(page.getByRole('heading', { name: 'Where I am. Where I’m headed.' })).toBeVisible()
-  const download = page.waitForEvent('download')
-  await page.getByRole('link', { name: 'Résumé' }).click()
-  expect((await download).suggestedFilename()).toBe('Resume-Full-Stack-Updated.pdf')
+  await expect(page.getByRole('link', { name: 'Résumé' })).toHaveAttribute('href', '/resume/')
   await expect(page.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:ru91patil@gmail.com')
+  const pdfResponse = page.waitForResponse('**/resume/Ruchira-Patil-Resume.pdf')
+  await page.getByRole('link', { name: 'Résumé' }).click()
+  expect((await pdfResponse).headers()['content-type']).toContain('application/pdf')
   expect(errors).toEqual([])
 })
 

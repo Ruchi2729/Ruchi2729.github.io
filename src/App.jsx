@@ -45,7 +45,7 @@ export default function App({ pathname = window.location.pathname }) {
       <main id="main" tabIndex={-1}>
         {isHome ? <Home /> : <section className="missing shell"><h1>Page not found</h1><a href="/">Back to the homepage</a></section>}
       </main>
-      <footer className="site-footer shell"><a href={profile.resume} download>Résumé</a></footer>
+      <footer className="site-footer shell"><a href={profile.resume}>Résumé</a></footer>
     </>
   )
 }
